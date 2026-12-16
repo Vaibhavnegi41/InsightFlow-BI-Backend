@@ -19,40 +19,6 @@
 
 ---
 
-## 🏛️ System Architecture & Data Flow
-
-```mermaid
-flowchart TB
-    subgraph UI ["React Frontend (Vite + Tailwind CSS + Recharts + Lucide)"]
-        Dashboard["Executive BI Dashboard"]
-        DatasetMgr["Dataset Ingestion Pipeline"]
-        SQLEditor["SQL Workspace & Optimizer"]
-        InsightsView["Structured Business Insights"]
-        AlertsView["Threshold Alert Rules"]
-        AIAssistant["AI Analytics Assistant"]
-    end
-
-    subgraph API ["Node.js + Express Backend"]
-        AuthSvc["Authentication (JWT + Bcrypt)"]
-        DataPipeline["Schema Inference & Ingestion"]
-        AnalyticsEngine["KPI & Aggregation Engine"]
-        QueryEngine["SQL Executor & Benchmark Advisor"]
-        InsightEngine["5-Stage Cognitive Insight Engine"]
-        AlertEngine["Real-Time Alert Monitor"]
-        AIEngine["NL-to-SQL & Explanation Synthesizer"]
-    end
-
-    subgraph Storage ["Data Layer"]
-        AppDB[("App Metadata DB (SQLite WAL / Postgres)")]
-        AnalyticsDB[("Analytical Warehouse (DuckDB / BigQuery)")]
-    end
-
-    UI --> API
-    API --> Storage
-```
-
----
-
 ## ⚡ Quick Start
 
 ### 1. Prerequisites
@@ -121,30 +87,6 @@ Open your browser at **`http://localhost:3000`**.
 - Natural-language to SQL translation.
 - SQL transparency card showing the exact query executed and execution speed.
 - Dynamic visual chart rendering (bar/area charts) and business explanation.
-
----
-
-## 📡 API Reference Summary
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/auth/register` | Register new analyst account |
-| `POST` | `/api/auth/login` | Authenticate user & get JWT |
-| `GET` | `/api/auth/me` | Current authenticated user profile |
-| `POST` | `/api/datasets/upload` | Upload & ingest CSV/JSON dataset |
-| `GET` | `/api/datasets` | List all ingested datasets |
-| `GET` | `/api/datasets/:id` | Get dataset schema & preview records |
-| `DELETE` | `/api/datasets/:id` | Delete dataset and drop table |
-| `POST` | `/api/datasets/seed` | 1-Click seed sample benchmark data |
-| `POST` | `/api/query/execute` | Run analytical SQL query with optimization advice |
-| `GET` | `/api/query/history` | View query execution logs |
-| `POST` | `/api/query/save` | Save query template |
-| `GET` | `/api/analytics/kpis` | Calculate business KPIs with filters |
-| `GET` | `/api/insights` | Retrieve 5-part structured business insights |
-| `POST` | `/api/insights/generate` | Regenerate business insights |
-| `GET` | `/api/alerts` | List configured alert rules |
-| `POST` | `/api/alerts` | Create new threshold alert rule |
-| `POST` | `/api/ai/ask` | Ask natural language question to AI assistant |
 
 ---
 
