@@ -13,7 +13,6 @@ export function signToken(user) {
 export function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    // Provide a guest user context if no token for effortless evaluation/demo
     req.user = { id: 'guest_user', name: 'Business Analyst', email: 'analyst@insightflow.internal', role: 'Business Analyst' };
     return next();
   }
