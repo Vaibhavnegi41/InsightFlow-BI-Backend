@@ -13,8 +13,6 @@ export async function uploadDataset(req, res) {
     const datasetName = req.body.name || req.file.originalname.replace(/\.[^/.]+$/, '');
 
     const dataset = await processUploadedDataset(req.file, userId, datasetName);
-
-    // Automatically generate initial insights and evaluate alerts for the new dataset
     try {
       generateBusinessInsights(dataset.id);
       evaluateAlerts();
@@ -62,10 +60,7 @@ export function getDatasetById(req, res) {
     if (!dataset) {
       return res.status(404).json({ error: 'Dataset not found.' });
     }
-
     const columns = JSON.parse(dataset.columns_json || '[]');
-
-    // Fetch first 50 sample records for preview
     let previewData = [];
     try {
       previewData = db.prepare(`SELECT * FROM "${dataset.table_name}" LIMIT 50`).all();
@@ -93,15 +88,11 @@ export function deleteDataset(req, res) {
     if (!dataset) {
       return res.status(404).json({ error: 'Dataset not found.' });
     }
-
-    // Drop table
     try {
       db.exec(`DROP TABLE IF EXISTS "${dataset.table_name}";`);
     } catch (dropErr) {
       console.warn('Drop table error:', dropErr);
     }
-
-    // Delete metadata
     db.prepare('DELETE FROM datasets WHERE id = ?').run(id);
 
     return res.json({ message: 'Dataset and associated table deleted successfully.', id });
