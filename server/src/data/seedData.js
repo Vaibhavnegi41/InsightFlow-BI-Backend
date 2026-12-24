@@ -1,4 +1,4 @@
-// Generates realistic multi-month business retail / e-commerce datasets
+
 export function generateSampleBusinessData() {
   const categories = [
     { name: 'Electronics', baseMargin: 0.18, priceRange: [150, 1200] },
@@ -21,7 +21,6 @@ export function generateSampleBusinessData() {
   const rows = [];
   let orderCounter = 10001;
 
-  // Generate 800 transaction records spanning across the past 12 months
   const startDate = new Date('2025-09-01');
   const endDate = new Date('2026-08-25');
   const totalDays = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24));
@@ -40,17 +39,12 @@ export function generateSampleBusinessData() {
 
     const unitPrice = Math.round((Math.random() * (categoryObj.priceRange[1] - categoryObj.priceRange[0]) + categoryObj.priceRange[0]) * 100) / 100;
     const quantity = Math.floor(Math.random() * 4) + 1;
-    const discountRate = Math.random() < 0.35 ? (Math.floor(Math.random() * 4) * 5) / 100 : 0; // 0%, 5%, 10%, 15%
-    
-    // Seasonal multiplier (Nov/Dec holiday boost)
-    const month = orderDate.getMonth(); // 0-indexed (10=Nov, 11=Dec)
+    const discountRate = Math.random() < 0.35 ? (Math.floor(Math.random() * 4) * 5) / 100 : 0;
+    const month = orderDate.getMonth();
     const seasonalBoost = (month === 10 || month === 11) ? 1.35 : (month === 0 ? 0.85 : 1.0);
-
     const grossSales = unitPrice * quantity * seasonalBoost;
     const discountAmount = grossSales * discountRate;
     const netRevenue = Math.round((grossSales - discountAmount) * 100) / 100;
-
-    // Cost calculation based on profit margin
     const marginVariation = (Math.random() * 0.1) - 0.05;
     const effectiveMargin = Math.max(0.08, categoryObj.baseMargin + marginVariation);
     const cogs = Math.round((netRevenue * (1 - effectiveMargin)) * 100) / 100;
@@ -76,8 +70,6 @@ export function generateSampleBusinessData() {
       order_status: Math.random() < 0.94 ? 'Completed' : (Math.random() < 0.5 ? 'Shipped' : 'Refunded')
     });
   }
-
-  // Sort rows chronologically
   rows.sort((a, b) => new Date(a.order_date) - new Date(b.order_date));
 
   return rows;
